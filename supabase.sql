@@ -1,0 +1,10 @@
+create table leads (id uuid primary key default gen_random_uuid(), created_at timestamptz default now(), email text not null check (length(email)<=254), phone_number text not null check (length(phone_number)<=20), city text check (length(city)<=100), area text check (length(area)<=150), full_name text not null check (length(full_name)<=150), loan_type text check (length(loan_type)<=100), requested_amount numeric(18,2), message text check (length(message)<=2000), status text default 'New');
+create table contact_messages (id uuid primary key default gen_random_uuid(), created_at timestamptz default now(), email text not null check (length(email)<=254), phone_number text not null check (length(phone_number)<=20), city text check (length(city)<=100), area text check (length(area)<=150), name text not null check (length(name)<=150), subject text check (length(subject)<=200), message text check (length(message)<=4000), is_read boolean default false);
+alter table leads enable row level security;
+revoke all on leads from anon, authenticated;
+grant insert (full_name,email,phone_number,loan_type,requested_amount,city,area,message) on leads to anon;
+create policy insert_only on leads for insert to anon with check (true);
+alter table contact_messages enable row level security;
+revoke all on contact_messages from anon, authenticated;
+grant insert (name,email,phone_number,subject,message,city,area) on contact_messages to anon;
+create policy insert_only on contact_messages for insert to anon with check (true);
