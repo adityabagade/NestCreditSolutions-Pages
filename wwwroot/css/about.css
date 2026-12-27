@@ -1,0 +1,356 @@
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+
+.about-page {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ABOUT CONTAINER
+   ========================================= */
+
+.about-container {
+    width: min( var(--ncs-container-wide), calc(100% - 48px) );
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   ABOUT EYEBROW
+   ========================================= */
+
+.about-eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--ncs-primary);
+}
+
+
+/* =========================================
+   ABOUT HERO
+   ========================================= */
+
+.about-hero {
+    padding: 100px 0;
+    background: var(--ncs-section);
+}
+
+    .about-hero h1 {
+        max-width: 850px;
+        margin: 18px 0 25px;
+        font-size: 56px;
+        line-height: 1.12;
+        color: var(--ncs-text);
+    }
+
+    .about-hero p {
+        max-width: 760px;
+        font-size: 19px;
+        line-height: 1.8;
+        color: var(--ncs-text-muted);
+    }
+
+
+/* =========================================
+   ABOUT SECTIONS
+   ========================================= */
+
+.about-introduction,
+.about-approach,
+.about-serve,
+.about-why-us,
+.about-cta {
+    padding: 90px 0;
+}
+
+
+/* =========================================
+   TWO COLUMN CONTENT
+   ========================================= */
+
+.about-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: start;
+}
+
+    .about-two-column h2,
+    .about-section-heading h2,
+    .about-cta h2 {
+        margin: 15px 0 20px;
+        font-size: 40px;
+        line-height: 1.2;
+        color: var(--ncs-text);
+    }
+
+    .about-two-column p {
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: var(--ncs-text-muted);
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+
+/* =========================================
+   APPROACH / VALUES
+   ========================================= */
+
+.about-approach {
+    background: var(--ncs-section-alt);
+}
+
+.about-section-heading {
+    max-width: 760px;
+    margin-bottom: 50px;
+}
+
+    .about-section-heading p {
+        color: var(--ncs-text-muted);
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+.about-values-grid,
+.about-serve-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+
+/* =========================================
+   VALUE CARDS
+   ========================================= */
+
+.about-value-card {
+    padding: 30px;
+    background: var(--ncs-surface);
+    border: 1px solid var(--ncs-border);
+    border-radius: 12px;
+}
+
+.about-value-number {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--ncs-primary);
+}
+
+.about-value-card h3 {
+    margin-bottom: 12px;
+}
+
+.about-value-card p {
+    margin: 0;
+    color: var(--ncs-text-muted);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   WHO WE SERVE
+   ========================================= */
+
+.about-serve-item {
+    padding: 30px;
+    border: 1px solid var(--ncs-border);
+    border-radius: 12px;
+}
+
+.about-serve-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    background: #eaf1fb;
+    color: var(--ncs-primary);
+    font-weight: 700;
+}
+
+.about-serve-item h3 {
+    margin-bottom: 10px;
+}
+
+.about-serve-item p {
+    margin: 0;
+    color: var(--ncs-text-muted);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   WHY CHOOSE US
+   ========================================= */
+
+.about-why-us {
+    background: var(--ncs-section);
+}
+
+.about-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+    .about-check-item span {
+        color: var(--ncs-primary);
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .about-check-item p {
+        margin: 0;
+        color: #374151;
+        line-height: 1.6;
+    }
+
+
+/* =========================================
+   ABOUT CTA
+   ========================================= */
+
+.about-cta-content {
+    padding: 70px;
+    border-radius: 16px;
+    background: var(--ncs-section);
+    text-align: center;
+}
+
+    .about-cta-content p {
+        max-width: 650px;
+        margin: 0 auto 30px;
+        color: var(--ncs-text-muted);
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+.about-cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   ABOUT BUTTONS
+   ========================================= */
+
+.about-primary-button,
+.about-secondary-button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: var(--ncs-radius-button);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color var(--ncs-transition-fast), border-color var(--ncs-transition-fast), color var(--ncs-transition-fast), transform var(--ncs-transition-fast);
+}
+
+.about-primary-button {
+    background: var(--ncs-primary);
+    color: #ffffff;
+}
+
+    .about-primary-button:hover {
+        background: var(--ncs-primary-hover);
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+.about-secondary-button {
+    border: 1px solid #c7d0dc;
+    color: #1f2937;
+    background: var(--ncs-surface);
+}
+
+    .about-secondary-button:hover {
+        color: var(--ncs-text);
+        border-color: #b8c2cf;
+        text-decoration: none;
+    }
+
+
+/* =========================================
+   TABLET / LAPTOP
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .about-values-grid,
+    .about-serve-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-hero h1 {
+        font-size: 48px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .about-container {
+        width: min( 100% - 32px, var(--ncs-container-wide) );
+    }
+
+    .about-hero {
+        padding: 70px 0;
+    }
+
+        .about-hero h1 {
+            font-size: 38px;
+        }
+
+    .about-introduction,
+    .about-approach,
+    .about-serve,
+    .about-why-us,
+    .about-cta {
+        padding: 65px 0;
+    }
+
+    .about-two-column,
+    .about-values-grid,
+    .about-serve-grid {
+        grid-template-columns: 1fr;
+    }
+
+        .about-two-column h2,
+        .about-section-heading h2,
+        .about-cta h2 {
+            font-size: 32px;
+        }
+
+    .about-cta-content {
+        padding: 45px 25px;
+    }
+
+    .about-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about-primary-button,
+    .about-secondary-button {
+        width: 100%;
+        text-align: center;
+    }
+}

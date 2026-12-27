@@ -1,0 +1,175 @@
+
+@page "/loans/{Slug}"
+
+@using Microsoft.AspNetCore.Components.Web
+@using NestCreditSolutions.Application.Common.Interfaces
+@using NestCreditSolutions.Application.DTOs
+
+@inject ILoanProductService LoanProductService
+@inject ILogger<LoanProductDetails> Logger
+
+<PageTitle>
+    @if (loanProduct is not null)
+    {
+        @($"{loanProduct.Name} | Nest Credit Solutions")
+    }
+    else
+    {
+        @("Loan Service | Nest Credit Solutions")
+    }
+</PageTitle>
+
+@if (loanProduct is not null)
+{
+    <HeadContent>
+        <meta name="description"
+              content="@loanProduct.ShortDescription" />
+    </HeadContent>
+}
+
+<div class="loan-details-page">
+
+    @if (isLoading)
+    {
+        <section class="loan-details-state">
+            <div class="ncs-container">
+                <p>Loading loan information...</p>
+            </div>
+        </section>
+    }
+    else if (loanProduct is null)
+    {
+        <section class="loan-details-state">
+            <div class="ncs-container">
+
+                <h1>Loan Service Not Found</h1>
+
+                <p>
+                    The loan service you are looking for is not available.
+                </p>
+
+                <a href="/loans" class="loan-details-back-link">
+                    ← Back to Loan Services
+                </a>
+
+            </div>
+        </section>
+    }
+    else
+    {
+        <section class="loan-details-hero">
+
+            <div class="ncs-container">
+
+                <span class="eyebrow">
+                    LOAN SOLUTION
+                </span>
+
+                <h1>
+                    @loanProduct.Name
+                </h1>
+
+                <p class="loan-details-short-description">
+                    @loanProduct.ShortDescription
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="loan-details-content">
+
+            <div class="ncs-container">
+
+                <div class="loan-details-layout">
+
+                    <article class="loan-details-main">
+
+                        <h2>
+                            About @loanProduct.Name
+                        </h2>
+
+                        <p>
+                            @loanProduct.Description
+                        </p>
+
+
+                        <div class="loan-details-actions">
+
+                            <a href="/get-started"
+                               class="primary-action">
+                                Tell Us Your Requirement
+                            </a>
+
+                            <a href="/loans"
+                               class="secondary-action">
+                                View All Loan Services
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <aside class="loan-details-sidebar">
+
+                        <h2>
+                            Need Help?
+                        </h2>
+
+                        <p>
+                            Our team can help you understand your options
+                            and explore a financing solution suitable for
+                            your requirement.
+                        </p>
+
+                        <a href="/contact"
+                           class="sidebar-action">
+                            Talk to Our Team
+                        </a>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+    }
+
+</div>
+
+@code {
+
+    [Parameter]
+    public string Slug { get; set; } = string.Empty;
+
+    private LoanProductDto? loanProduct;
+
+    private bool isLoading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isLoading = true;
+
+        try
+        {
+            loanProduct =
+                await LoanProductService.GetBySlugAsync(Slug);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(
+                exception,
+                "Failed to load loan product details for slug: {Slug}",
+                Slug);
+
+            loanProduct = null;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

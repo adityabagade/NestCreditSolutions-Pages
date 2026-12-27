@@ -1,0 +1,474 @@
+@page "/get-started"
+
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using NestCreditSolutions.Application.Common.Interfaces
+
+@inject ILeadService LeadService
+@inject ILogger<LeadForm> Logger
+
+<PageTitle>Get Started | Nest Credit Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description"
+          content="Tell Nest Credit Solutions about your financing requirement and our team can help you explore suitable loan options and next steps." />
+</HeadContent>
+
+<div class="lead-page">
+
+    <section class="lead-hero">
+        <div class="lead-container">
+
+            <span class="lead-eyebrow">
+                GET STARTED
+            </span>
+
+            <h1>
+                Let's Find the Right Financing Solution for You
+            </h1>
+
+            <p>
+                Share a few details about your requirement and our team
+                will contact you to understand your needs and guide you
+                towards suitable financing options.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="lead-section">
+
+        <div class="lead-container lead-grid">
+
+            <div class="lead-information">
+
+                <span class="lead-eyebrow">
+                    FINANCING ASSISTANCE
+                </span>
+
+                <h2>
+                    Tell Us What You Need
+                </h2>
+
+                <p>
+                    Whether you are planning to buy a home, expand your
+                    business, purchase a vehicle, or need funds for another
+                    purpose, we can help you explore suitable options.
+                </p>
+
+                <div class="lead-benefits">
+
+                    <div class="lead-benefit">
+                        <span class="lead-benefit-icon">✓</span>
+
+                        <div>
+                            <h3>Understand Your Requirement</h3>
+                            <p>
+                                We first understand your financial needs
+                                and objectives.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lead-benefit">
+                        <span class="lead-benefit-icon">✓</span>
+
+                        <div>
+                            <h3>Explore Suitable Options</h3>
+                            <p>
+                                We help you understand financing options
+                                relevant to your requirement.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lead-benefit">
+                        <span class="lead-benefit-icon">✓</span>
+
+                        <div>
+                            <h3>Get Personalised Guidance</h3>
+                            <p>
+                                Our team will contact you to discuss the
+                                next steps.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="lead-form-card">
+
+                @if (isSubmitted)
+                {
+                    <div class="lead-success">
+
+                        <div class="lead-success-icon">
+                            ✓
+                        </div>
+
+                        <h2>
+                            Thank You!
+                        </h2>
+
+                        <p>
+                            Your requirement has been submitted successfully.
+                            Our team will contact you shortly.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="lead-button"
+                            @onclick="ResetForm">
+                            Submit Another Requirement
+                        </button>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="lead-form-header">
+
+                        <h2>
+                            Tell Us About Your Requirement
+                        </h2>
+
+                        <p>
+                            Please provide the details below and our team
+                            will get in touch with you.
+                        </p>
+
+                    </div>
+
+                    <EditForm
+                        Model="leadModel"
+                        OnValidSubmit="HandleSubmit"
+                        FormName="lead-form">
+
+                        <DataAnnotationsValidator />
+
+                        <div class="lead-form-group">
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+                            <InputText
+                                id="fullName"
+                                class="lead-form-control"
+                                @bind-Value="leadModel.FullName"
+                                placeholder="Enter your full name" />
+
+                            <ValidationMessage
+                                For="@(() => leadModel.FullName)" />
+
+                        </div>
+
+                        <div class="lead-form-row">
+
+                            <div class="lead-form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <InputText
+                                    id="email"
+                                    class="lead-form-control"
+                                    @bind-Value="leadModel.Email"
+                                    placeholder="Enter your email" />
+
+                                <ValidationMessage
+                                    For="@(() => leadModel.Email)" />
+
+                            </div>
+
+                            <div class="lead-form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <InputText
+                                    id="phone"
+                                    class="lead-form-control"
+                                    @bind-Value="leadModel.PhoneNumber"
+                                    placeholder="Enter your phone number" />
+
+                                <ValidationMessage
+                                    For="@(() => leadModel.PhoneNumber)" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="lead-form-row">
+
+                            <div class="lead-form-group">
+
+                                <label for="loanType">
+                                    Loan Type
+                                </label>
+
+                                <InputSelect
+                                    id="loanType"
+                                    class="lead-form-control"
+                                    @bind-Value="leadModel.LoanType">
+
+                                    <option value="">
+                                        Select loan type
+                                    </option>
+
+                                    <option value="Home Loan">
+                                        Home Loan
+                                    </option>
+
+                                    <option value="Loan Against Property">
+                                        Loan Against Property
+                                    </option>
+
+                                    <option value="Car Loan">
+                                        Car Loan
+                                    </option>
+
+                                    <option value="Business Loan">
+                                        Business Loan
+                                    </option>
+
+                                    <option value="Personal Loan">
+                                        Personal Loan
+                                    </option>
+
+                                    <option value="Mortgage Loan">
+                                        Mortgage Loan
+                                    </option>
+
+                                    <option value="Loan Against Securities">
+                                        Loan Against Securities
+                                    </option>
+
+                                    <option value="Machinery & Equipment Finance">
+                                        Machinery & Equipment Finance
+                                    </option>
+
+                                    <option value="Commercial Property Loan">
+                                        Commercial Property Loan
+                                    </option>
+
+                                    <option value="Balance Transfer">
+                                        Balance Transfer
+                                    </option>
+
+                                    <option value="Top-Up Loan">
+                                        Top-Up Loan
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </InputSelect>
+
+                                <ValidationMessage
+                                    For="@(() => leadModel.LoanType)" />
+
+                            </div>
+
+                            <div class="lead-form-group">
+
+                                <label for="requestedAmount">
+                                    Approximate Loan Amount
+                                </label>
+
+                                <InputNumber
+                                    id="requestedAmount"
+                                    class="lead-form-control"
+                                    @bind-Value="leadModel.RequestedAmount"
+                                    placeholder="Enter amount" />
+
+                                <ValidationMessage
+                                    For="@(() => leadModel.RequestedAmount)" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="lead-form-row">
+
+    <div class="lead-form-group">
+
+        <label for="city">
+            City
+        </label>
+
+        <InputText
+            id="city"
+            class="lead-form-control"
+            @bind-Value="leadModel.City"
+            placeholder="Enter your city" />
+
+        <ValidationMessage
+            For="@(() => leadModel.City)" />
+
+    </div>
+
+    <div class="lead-form-group">
+
+        <label for="area">
+            Area / Locality
+        </label>
+
+        <InputText
+            id="area"
+            class="lead-form-control"
+            @bind-Value="leadModel.Area"
+            placeholder="Enter your area or locality" />
+
+        <ValidationMessage
+            For="@(() => leadModel.Area)" />
+
+    </div>
+
+</div>
+
+                        <div class="lead-form-group">
+
+                            <label for="message">
+                                Tell Us More
+                            </label>
+
+                            <InputTextArea
+                                id="message"
+                                class="lead-form-control lead-message-control"
+                                @bind-Value="leadModel.Message"
+                                placeholder="Tell us about your requirement..." />
+
+                            <ValidationMessage
+                                For="@(() => leadModel.Message)" />
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="lead-button"
+                            disabled="@isSubmitting">
+
+                            @(isSubmitting
+                                ? "Submitting..."
+                                : "Submit Requirement")
+
+                        </button>
+
+                        @if (!string.IsNullOrWhiteSpace(errorMessage))
+                        {
+                            <div class="lead-error">
+                                @errorMessage
+                            </div>
+                        }
+
+                    </EditForm>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+@code {
+
+    private LeadFormModel leadModel = new();
+
+    private bool isSubmitting;
+
+    private bool isSubmitted;
+
+    private string errorMessage = string.Empty;
+
+    private async Task HandleSubmit()
+    {
+        if (isSubmitting)
+        {
+            return;
+        }
+
+        isSubmitting = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            await LeadService.SubmitLeadAsync(
+                leadModel.FullName,
+                leadModel.Email,
+                leadModel.PhoneNumber,
+                leadModel.LoanType,
+                leadModel.RequestedAmount,
+                leadModel.City,
+                leadModel.Area,
+                leadModel.Message);
+
+            isSubmitted = true;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(
+                exception,
+                "Failed to submit lead.");
+
+            errorMessage =
+                "We couldn't submit your requirement right now. Please try again.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void ResetForm()
+    {
+        leadModel = new();
+        isSubmitted = false;
+        errorMessage = string.Empty;
+    }
+
+    private sealed class LeadFormModel
+    {
+        [Required(ErrorMessage = "Please enter your name.")]
+        [StringLength(150)]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter your email address.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        [StringLength(254)]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter your phone number.")]
+        [StringLength(20)]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please select a loan type.")]
+        public string LoanType { get; set; } = string.Empty;
+
+        [Range(
+            1,
+            1000000000,
+            ErrorMessage = "Please enter a valid loan amount.")]
+        public decimal? RequestedAmount { get; set; }
+
+        [Required(ErrorMessage = "Please enter your city.")]
+        [StringLength(100)]
+        public string City { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter your area or locality.")]
+        [StringLength(150)]
+        public string Area { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please tell us about your requirement.")]
+        [StringLength(2000,ErrorMessage = "Please keep your message within 2000 characters.")]
+        public string Message { get; set; } = string.Empty;
+    }
+}

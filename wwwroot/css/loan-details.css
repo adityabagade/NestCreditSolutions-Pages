@@ -1,0 +1,216 @@
+/* =========================================
+   LOAN DETAILS PAGE
+   ========================================= */
+
+.loan-details-page {
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   LOAN DETAILS HERO
+   ========================================= */
+
+.loan-details-hero {
+    padding: 90px 0 80px;
+    background: var(--ncs-section);
+}
+
+    .loan-details-hero h1 {
+        max-width: 800px;
+        margin: 12px 0 20px;
+        font-size: clamp(36px, 5vw, 48px);
+        line-height: 1.15;
+        color: var(--ncs-text);
+    }
+
+.loan-details-short-description {
+    max-width: 760px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--ncs-text-muted);
+}
+
+
+/* =========================================
+   LOAN DETAILS CONTENT
+   ========================================= */
+
+.loan-details-content {
+    padding: 70px 0;
+}
+
+.loan-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 50px;
+    align-items: start;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+.loan-details-main h2,
+.loan-details-sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--ncs-text);
+}
+
+.loan-details-main p,
+.loan-details-sidebar p {
+    color: var(--ncs-text-muted);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.loan-details-sidebar {
+    padding: 30px;
+    border-radius: 12px;
+    background: var(--ncs-section);
+}
+
+
+/* =========================================
+   LOAN DETAILS ACTIONS
+   ========================================= */
+
+.loan-details-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   LOAN DETAILS BUTTONS / LINKS
+   ========================================= */
+
+.primary-action,
+.secondary-action,
+.sidebar-action,
+.loan-details-back-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.primary-action,
+.secondary-action {
+    padding: 13px 24px;
+    border-radius: var(--ncs-radius-button);
+    font-weight: 600;
+    transition: background-color var(--ncs-transition-fast), border-color var(--ncs-transition-fast), color var(--ncs-transition-fast), transform var(--ncs-transition-fast);
+}
+
+.primary-action {
+    background: var(--ncs-primary);
+    color: #ffffff;
+}
+
+    .primary-action:hover {
+        background: var(--ncs-primary-hover);
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+.secondary-action {
+    border: 1px solid #c7d0dc;
+    color: #1f2937;
+    background: var(--ncs-surface);
+}
+
+    .secondary-action:hover {
+        color: var(--ncs-text);
+        border-color: #b8c2cf;
+        text-decoration: none;
+    }
+
+.sidebar-action {
+    margin-top: 15px;
+    color: var(--ncs-primary);
+    font-weight: 600;
+    transition: color var(--ncs-transition-fast);
+}
+
+    .sidebar-action:hover {
+        color: var(--ncs-primary-hover);
+        text-decoration: none;
+    }
+
+.loan-details-back-link {
+    margin-top: 25px;
+    color: var(--ncs-primary);
+    font-weight: 600;
+    transition: color var(--ncs-transition-fast);
+}
+
+    .loan-details-back-link:hover {
+        color: var(--ncs-primary-hover);
+        text-decoration: none;
+    }
+
+
+/* =========================================
+   PAGE STATES
+   ========================================= */
+
+.loan-details-state {
+    padding: 100px 0;
+    text-align: center;
+}
+
+    .loan-details-state h1 {
+        margin-bottom: 15px;
+        color: var(--ncs-text);
+    }
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .loan-details-hero {
+        padding: 60px 0;
+    }
+
+        .loan-details-hero h1 {
+            font-size: 36px;
+        }
+
+    .loan-details-short-description {
+        font-size: 18px;
+    }
+
+    .loan-details-content {
+        padding: 50px 0;
+    }
+
+    .loan-details-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .loan-details-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-action,
+    .secondary-action {
+        width: 100%;
+        text-align: center;
+    }
+
+    .loan-details-sidebar {
+        padding: 25px;
+    }
+}

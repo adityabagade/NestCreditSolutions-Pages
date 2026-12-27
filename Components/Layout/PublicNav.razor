@@ -1,0 +1,77 @@
+
+<nav class="public-navbar">
+    <div class="public-navbar-container">
+
+        <a href="/"
+           class="brand"
+           @onclick="CloseMenu"
+           aria-label="Nest Credit Solutions - Home">
+
+            <img src="/images/NestCredits.png"
+                 alt="Nest Credit Solutions"
+                 class="brand-logo" />
+
+        </a>
+
+        <button class="mobile-menu-button"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="@isMenuOpen"
+                @onclick="ToggleMenu">
+
+            ☰
+
+        </button>
+
+        <div class="@NavMenuCssClass">
+
+            <a href="/"
+               @onclick="CloseMenu">
+                Home
+            </a>
+
+            <a href="/about"
+               @onclick="CloseMenu">
+                About Us
+            </a>
+
+            <a href="/loans"
+               @onclick="CloseMenu">
+                Loan Services
+            </a>
+
+            <a href="/contact"
+               @onclick="CloseMenu">
+                Contact Us
+            </a>
+
+            <a href="/get-started"
+               class="nav-cta"
+               @onclick="CloseMenu">
+                Get Started
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+@code {
+
+    private bool isMenuOpen;
+
+    private string NavMenuCssClass =>
+        isMenuOpen
+            ? "public-nav-links mobile-open"
+            : "public-nav-links";
+
+    private void ToggleMenu()
+    {
+        isMenuOpen = !isMenuOpen;
+    }
+
+    private void CloseMenu()
+    {
+        isMenuOpen = false;
+    }
+}

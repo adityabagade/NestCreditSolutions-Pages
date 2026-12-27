@@ -1,0 +1,364 @@
+/* =========================================
+   LEAD / GET STARTED PAGE
+   ========================================= */
+
+.lead-page {
+    width: 100%;
+}
+
+
+/* =========================================
+   LEAD CONTAINER
+   ========================================= */
+
+.lead-container {
+    width: min( var(--ncs-container-standard), 92% );
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   LEAD HERO
+   ========================================= */
+
+.lead-hero {
+    padding: 90px 0 80px;
+    background: var(--ncs-section);
+}
+
+.lead-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ncs-primary);
+}
+
+.lead-hero h1 {
+    max-width: 760px;
+    margin: 0 0 20px;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    color: var(--ncs-text);
+}
+
+.lead-hero p {
+    max-width: 720px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ncs-text-muted);
+}
+
+
+/* =========================================
+   LEAD SECTION
+   ========================================= */
+
+.lead-section {
+    padding: 80px 0;
+}
+
+.lead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 60px;
+    align-items: start;
+}
+
+
+/* =========================================
+   LEAD INFORMATION
+   ========================================= */
+
+.lead-information {
+    padding-top: 15px;
+}
+
+    .lead-information h2 {
+        margin: 0 0 18px;
+        font-size: 36px;
+        line-height: 1.2;
+        color: var(--ncs-text);
+    }
+
+    .lead-information > p {
+        margin: 0 0 35px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--ncs-text-muted);
+    }
+
+
+/* =========================================
+   LEAD BENEFITS
+   ========================================= */
+
+.lead-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lead-benefit {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.lead-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eef4ff;
+    color: var(--ncs-primary);
+    font-weight: 700;
+}
+
+.lead-benefit h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: var(--ncs-text);
+}
+
+.lead-benefit p {
+    margin: 0;
+    color: var(--ncs-text-muted);
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   LEAD FORM CARD
+   ========================================= */
+
+.lead-form-card {
+    padding: 40px;
+    border-radius: 18px;
+    background: var(--ncs-surface);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.lead-form-header {
+    margin-bottom: 28px;
+}
+
+    .lead-form-header h2 {
+        margin: 0 0 10px;
+        font-size: 28px;
+        color: var(--ncs-text);
+    }
+
+    .lead-form-header p {
+        margin: 0;
+        color: var(--ncs-text-muted);
+        line-height: 1.6;
+    }
+
+
+/* =========================================
+   LEAD FORM ROW
+   ========================================= */
+
+.lead-form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+
+/* =========================================
+   LEAD FORM GROUP
+   ========================================= */
+
+.lead-form-group {
+    margin-bottom: 20px;
+}
+
+    .lead-form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+
+/* =========================================
+   LEAD FORM CONTROL
+   ========================================= */
+
+.lead-form-control {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d6dbe3;
+    border-radius: 8px;
+    background: var(--ncs-surface);
+    color: #1e293b;
+    font: inherit;
+    outline: none;
+    transition: border-color var(--ncs-transition-fast), box-shadow var(--ncs-transition-fast);
+}
+
+    .lead-form-control:focus {
+        border-color: var(--ncs-primary);
+        box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+    }
+
+.lead-message-control {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   LEAD VALIDATION
+   ========================================= */
+
+.lead-form-group .validation-message {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+
+/* =========================================
+   LEAD BUTTON
+   ========================================= */
+
+.lead-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: var(--ncs-radius-button);
+    background: var(--ncs-primary);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color var(--ncs-transition-fast), transform var(--ncs-transition-fast), opacity var(--ncs-transition-fast);
+}
+
+    .lead-button:hover:not(:disabled) {
+        background: var(--ncs-primary-hover);
+        transform: translateY(-1px);
+    }
+
+    .lead-button:focus-visible {
+        outline: 3px solid var(--ncs-focus);
+        outline-offset: 3px;
+    }
+
+    .lead-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+    }
+
+
+/* =========================================
+   LEAD ERROR
+   ========================================= */
+
+.lead-error {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   LEAD SUCCESS
+   ========================================= */
+
+.lead-success {
+    padding: 40px 10px;
+    text-align: center;
+}
+
+.lead-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    color: #166534;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.lead-success h2 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    color: var(--ncs-text);
+}
+
+.lead-success p {
+    max-width: 460px;
+    margin: 0 auto 25px;
+    color: var(--ncs-text-muted);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .lead-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .lead-information {
+        padding-top: 0;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+    .lead-hero {
+        padding: 65px 0;
+    }
+
+    .lead-section {
+        padding: 55px 0;
+    }
+
+    .lead-form-card {
+        padding: 25px 20px;
+    }
+
+    .lead-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .lead-information h2 {
+        font-size: 30px;
+    }
+
+    .lead-form-header h2 {
+        font-size: 25px;
+    }
+}

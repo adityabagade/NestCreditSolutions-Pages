@@ -1,0 +1,52 @@
+@inherits ErrorBoundary
+@inject ILogger<GlobalErrorBoundary> Logger
+
+@if (CurrentException is null)
+{
+    @ChildContent
+}
+else
+{
+    <div class="global-error-page">
+
+        <div class="global-error-card">
+
+            <div class="global-error-icon">
+                !
+            </div>
+
+            <h1>Something went wrong</h1>
+
+            <p>
+                We're sorry, but something unexpected happened.
+                Please try again.
+            </p>
+
+            <button
+                type="button"
+                class="global-error-button"
+                @onclick="RecoverApplication">
+                Try Again
+            </button>
+
+        </div>
+
+    </div>
+}
+
+@code {
+
+    protected override async Task OnErrorAsync(Exception exception)
+    {
+        Logger.LogError(
+            exception,
+            "Unhandled exception occurred in a Blazor component.");
+
+        await Task.CompletedTask;
+    }
+
+    private void RecoverApplication()
+    {
+        Recover();
+    }
+}

@@ -1,0 +1,310 @@
+/* =========================================
+   PUBLIC NAVBAR
+   ========================================= */
+
+.public-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.public-navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+
+/* =========================================
+   BRAND / LOGO
+   ========================================= */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+    .brand:hover {
+        text-decoration: none;
+    }
+
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 58px;
+    max-width: 260px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   NAVIGATION LINKS
+   ========================================= */
+
+.public-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+    .public-nav-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: none;
+        color: #374151;
+        font-weight: 500;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+        .public-nav-links a:hover {
+            color: #0d47a1;
+            text-decoration: none;
+        }
+
+
+/* =========================================
+   NAVIGATION CTA
+   ========================================= */
+
+.nav-cta {
+    padding: 11px 20px;
+    border-radius: 6px;
+    background: #0d47a1;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+    .nav-cta:hover {
+        background: #083b8a;
+        color: #ffffff !important;
+    }
+
+
+/* =========================================
+   MOBILE MENU BUTTON
+   ========================================= */
+
+.mobile-menu-button {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #374151;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .mobile-menu-button:hover {
+        background: #f3f4f6;
+    }
+
+
+/* =========================================
+   PUBLIC FOOTER
+   ========================================= */
+
+.public-footer {
+    margin-top: 80px;
+}
+
+.public-footer-main {
+    background: #111827;
+    color: #ffffff;
+    padding: 60px 0;
+}
+
+.public-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.public-footer-main .public-footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+
+/* =========================================
+   FOOTER DISCLAIMER
+   ========================================= */
+
+.footer-disclaimer {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.75;
+}
+
+
+/* =========================================
+   FOOTER COLUMNS
+   ========================================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .footer-column h2,
+    .footer-column h3 {
+        margin: 0 0 12px;
+    }
+
+    .footer-column p {
+        max-width: 400px;
+        line-height: 1.7;
+        color: #d1d5db;
+    }
+
+    .footer-column a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+
+
+/* =========================================
+   FOOTER BOTTOM
+   ========================================= */
+
+.public-footer-bottom {
+    background: #0b1120;
+    color: #9ca3af;
+    padding: 18px 0;
+}
+
+    .public-footer-bottom p {
+        margin: 0;
+    }
+
+
+/* =========================================
+   TABLET / MOBILE NAVIGATION
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .public-navbar-container {
+        width: 100%;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+    }
+
+
+    /* =====================================
+       LOGO
+       ===================================== */
+
+    .brand-logo {
+        height: 48px;
+        max-width: 210px;
+    }
+
+
+    /* =====================================
+       HAMBURGER
+       ===================================== */
+
+    .mobile-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* =====================================
+       MOBILE NAVIGATION
+       ===================================== */
+
+    .public-nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        order: 3;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+
+        .public-nav-links.mobile-open {
+            display: flex;
+        }
+
+        .public-nav-links a {
+            display: flex;
+            width: 100%;
+            padding: 14px 0;
+            border-top: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        /* =====================================
+       MOBILE CTA
+       ===================================== */
+
+        .public-nav-links .nav-cta {
+            justify-content: center;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            padding: 12px 20px;
+        }
+
+
+    /* =====================================
+       FOOTER
+       ===================================== */
+
+    .public-footer-main .public-footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .public-navbar-container {
+        padding: 10px 16px;
+    }
+
+    .brand-logo {
+        height: 40px;
+        max-width: 165px;
+    }
+
+    .mobile-menu-button {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+    }
+
+    .public-footer-container {
+        padding: 0 20px;
+    }
+}

@@ -1,0 +1,131 @@
+@page "/loans"
+@using Microsoft.AspNetCore.Components.Web
+@using NestCreditSolutions.Application.Common.Interfaces
+@using NestCreditSolutions.Application.DTOs
+
+@inject ILoanProductService LoanProductService
+
+<PageTitle>Loan Services | Nest Credit Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description"
+          content="Explore home loans, business loans, personal loans, car loans, property loans and other financing solutions from Nest Credit Solutions." />
+</HeadContent>
+
+<div class="loan-products-page">
+
+    <section class="loan-products-hero">
+        <div class="ncs-container">
+
+            <span class="eyebrow">
+                LOAN SOLUTIONS
+            </span>
+
+            <h1>
+                Find the Right Loan for Your Financial Needs
+            </h1>
+
+            <p>
+                Explore flexible financing solutions designed to help
+                you achieve your personal, property and business goals.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="loan-products-section">
+
+        <div class="ncs-container">
+
+            @if (isLoading)
+            {
+                <div class="loading-state">
+                    <p>Loading loan services...</p>
+                </div>
+            }
+            else if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                <div class="error-state">
+                    <h2>Unable to load loan services</h2>
+
+                    <p>
+                        Please try again later.
+                    </p>
+                </div>
+            }
+            else if (loanProducts.Count == 0)
+            {
+                <div class="empty-state">
+                    <p>
+                        No loan services are currently available.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="loan-products-grid">
+
+                    @foreach (var product in loanProducts)
+                    {
+                        <article class="loan-card">
+
+                            <div class="loan-card-content">
+
+                                <h2>
+                                    @product.Name
+                                </h2>
+
+                                <p>
+                                    @product.ShortDescription
+                                </p>
+
+                                <a
+                                    href="@($"/loans/{product.Slug}")"
+                                    class="loan-card-link">
+
+                                    Learn More
+                                    <span aria-hidden="true">→</span>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+</div>
+
+@code {
+
+    private IReadOnlyList<LoanProductDto> loanProducts =
+        Array.Empty<LoanProductDto>();
+
+    private bool isLoading = true;
+
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            loanProducts =
+                await LoanProductService.GetActiveAsync();
+        }
+        catch
+        {
+            errorMessage =
+                "Unable to load loan services.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

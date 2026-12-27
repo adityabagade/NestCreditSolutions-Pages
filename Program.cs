@@ -1,0 +1,12 @@
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using NestCreditSolutions.Application.Common.Interfaces;
+using NestCreditSolutions.Web.Components;
+using NestCreditSolutions.Web.Services;
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
+builder.RootComponents.Add<Routes>("#app");
+builder.RootComponents.Add<HeadOutlet>("head::after");
+builder.Services.AddScoped<ILoanProductService, LoanProductService>();
+builder.Services.AddScoped<ILeadService, SupabaseForms>();
+builder.Services.AddScoped<IContactMessageService, SupabaseForms>();
+await builder.Build().RunAsync();
